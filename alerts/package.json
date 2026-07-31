@@ -1,0 +1,23 @@
+{
+  "name": "camera_alert",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+       "start": "node watcher.js",
+    "test-server": "node test-camera-server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gohan-1/camera_alerts.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/gohan-1/camera_alerts/issues"
+  },
+  "homepage": "https://github.com/gohan-1/camera_alerts#readme"
+}

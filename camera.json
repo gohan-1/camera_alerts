@@ -1,0 +1,30 @@
+{
+  "cameras": [
+    {
+      "id": "cam-01",
+      "location": "Main Entrance",
+      "host": "192.168.1.14",
+      "port": 554,
+      "httpUrl": "http://192.168.1.14/",
+      "rtspUrl": "rtsp://admin:password@192.168.1.14:554/stream1",
+      "enableFrameCheck": true
+    },
+    {
+      "id": "cam-02",
+      "location": "Parking Lot",
+      "host": "192.168.1.15",
+      "port": 554,
+      "httpUrl": "http://192.168.1.15/",
+      "rtspUrl": "rtsp://admin:password@192.168.1.15:554/stream1",
+      "enableFrameCheck": true
+    }
+  ],
+  "settings": {
+    "pollIntervalSeconds": 15,
+    "frameCheckIntervalSeconds": 90,
+    "consecutiveFailuresToMarkDown": 3,
+    "consecutiveSuccessesToMarkUp": 2,
+    "tcpTimeoutMs": 3000,
+    "frameCheckTimeoutMs": 6000
+  }
+}
