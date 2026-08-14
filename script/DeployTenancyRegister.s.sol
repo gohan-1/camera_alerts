@@ -3,14 +3,22 @@ pragma solidity ^0.8.24;
 import "forge-std/Script.sol";
 import {TenancyRegistry} from "../src/TenancyRegistry.sol";
 
+import {HelperConfig} from "./HelperConfig.s.sol";
+
 contract DeployTenancyRegister is Script {
-    function run() external returns(TenancyRegistry){
+    function run() external  returns(TenancyRegistry, HelperConfig){
+
+        HelperConfig helperConfig = new HelperConfig();
+
+        (address ethUsdmulti,address opsAdress)= helperConfig.activeNetworkConfig();
+
+        console.log(ethUsdmulti);
         vm.startBroadcast();
-        TenancyRegistry tenancyRegistry = new TenancyRegistry(0xE7326194aC534B2BfF4dFa47b100734d8fBE7F8F,0xE7326194aC534B2BfF4dFa47b100734d8fBE7F8F);
+        TenancyRegistry tenancyRegistry =   new TenancyRegistry(ethUsdmulti,opsAdress);
 
         vm.stopBroadcast(); 
 
-        return tenancyRegistry;
+        return (tenancyRegistry,helperConfig);
 
     }
 

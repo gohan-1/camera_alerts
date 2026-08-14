@@ -88,7 +88,7 @@ contract TenancyRegistry is AccessControl {
     }
 
     // ---------------------------------------------------------------------
-    // Storage
+    // memory
     // ---------------------------------------------------------------------
 
     /// @notice recordId => Record. recordId = keccak256("rec|" ‖ internal UUID),
@@ -246,6 +246,17 @@ contract TenancyRegistry is AccessControl {
         records[recordId].status = Status.Active;
         emit RecordStatusChanged(recordId, Status.Active);
     }
+    /// @notice Returns the record's data hash, expiry and active status.
+    /// @dev    Convenience view for third-party verifiers. `active` is true iff
+    ///         the record is in the Active status (INV-7) — it does not
+    ///         check expiry, which is time-computed off-chain.
+
+    function getRecord(
+        bytes32 recordId
+    ) external view returns (bytes32 dataHash, uint64 expiry, bool active) {
+        Record memory r = records[recordId];
+        return (r.dataHash, r.expiry, r.status == Status.Active);
+    }
 
     /// @notice Permanently terminates a record.
     /// @dev    TL-03: {Active, Suspended} → Revoked. TERMINAL (INV-3): no function
@@ -389,7 +400,7 @@ contract TenancyRegistry is AccessControl {
     /// @notice True iff the record is Active and unexpired at the current block time.
     /// @dev    Pure read (INV-7). Used by the public verify page.
     function isRecordValid(bytes32 recordId) public view returns (bool) {
-        Record storage r = records[recordId];
+        Record memory r = records[recordId];
         return r.status == Status.Active && r.expiry > block.timestamp;
     }
 
@@ -403,7 +414,7 @@ contract TenancyRegistry is AccessControl {
         bytes32 guestHash
     ) external view returns (bool) {
         if (!isRecordValid(recordId)) return false;
-        Delegation storage d = delegations[recordId][delegationId];
+        Delegation memory d = delegations[recordId][delegationId];
         return
             d.exists &&
             !d.cancelled &&
