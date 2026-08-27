@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { AppKitButton } from "@reown/appkit/react";
+import EnvironmentSwitcher from "./EnvironmentSwitcher";
 
 export default function Header() {
     return (
@@ -56,10 +57,25 @@ export default function Header() {
                     >
                         Delegations
                     </Link>
+
+                    <Link
+                        href="/verify"
+                        className="text-sm font-medium text-gray-600 transition hover:text-black"
+                    >
+                        Verify
+                    </Link>
+
+                    <Link
+                        href="/agreements"
+                        className="text-sm font-medium text-gray-600 transition hover:text-black"
+                    >
+                        Agreements
+                    </Link>
                 </nav>
 
                 {/* Wallet */}
-                <div className="flex items-center">
+                <div className="flex items-center gap-3">
+                    <EnvironmentSwitcher />
                     <AppKitButton />
                 </div>
             </div>

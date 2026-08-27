@@ -66,6 +66,9 @@ deploy-sepolia:
 		--rpc-url $(SEPOLIA_RPC_URL) --account $(ACCOUNT) --broadcast --verify \
 		--etherscan-api-key $(ETHERSCAN_API_KEY) -vvvv
 
+deploy-sepolia-verify:
+	@forge script script/DeployTenancyRegister.s.sol:DeployTenancyRegister   --rpc-url "$SEPOLIA_RPC_URL"   --private-key "$PRIVATE_KEY"   --broadcast   --verify   --etherscan-api-key "$ETHERSCAN_API_KEY"   -vvvv
+
 # As of writing, the Alchemy zkSync RPC URL is not working correctly
 deploy-zk:
 	forge create src/TenancyRegistry.sol:TenancyRegistry \
